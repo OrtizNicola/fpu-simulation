@@ -2,14 +2,43 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Stiff FPU chain</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stiff FPU chain: Stormer-Verlet vs. trigonometric integrator</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]})"></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&display=swap">
   <script src="https://cdn.jsdelivr.net/npm/p5@1.11.1/lib/p5.min.js"></script>
   <style>
-    body { margin: 0; background: #141414; color: #ddd; font-family: monospace; }
+    body { margin: 0; background: #141414; color: #ddd; font-family: Calibri, Carlito, sans-serif; font-size: 18px; line-height: 1.5; }
+    main { max-width: 900px; margin: 0 auto; padding: 32px 16px 48px; }
+    h1 { font-size: 2.2em; font-weight: 700; margin: 0 0 6px; color: #fff; text-align: center; }
+    .author { color: #bbb; font-size: 1.15em; margin: 0 0 24px; text-align: center; }
+    #sim canvas { display: block; border-radius: 6px; max-width: 100%; height: auto !important; }
+    #controls { display: flex; align-items: center; gap: 12px; margin: 12px 0; }
+    #controls span { margin-left: 12px; }
   </style>
 </head>
 <body>
-  <script src="sketch.js"></script>
+<main>
+  <h1>Stiff Fermi-Pasta-Ulam chain</h1>
+  <p class="author">Andrés Francisco Ortiz<br>AMCS 255</p>
+
+  <p>
+    Stiff FPU problem from Hairer, Lubich and Wanner (Sec. I.5.1), with $\omega = 50$: stiff linear springs
+    alternating with soft nonlinear ones. The colored curves are the energies $I_j$ of the stiff springs and
+    the white curve is their sum $I$.
+  </p>
+
+  <div id="sim"></div>
+  <div id="controls"></div>
+
+  <p>
+    At $h\omega = 1.5$ the trigonometric method keeps $I$ nearly constant while Störmer-Verlet does not,
+    but the energy still moves between the springs more slowly than in the exact solution.
+  </p>
+</main>
+<script src="sketch.js"></script>
 </body>
 </html>
- 
