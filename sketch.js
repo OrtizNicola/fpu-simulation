@@ -116,7 +116,7 @@ class Sim {
   }
 }
 
-# p5
+// p5
 const COLORS = ["#ff6b6b", "#4dabf7", "#51cf66"];
 const PANEL_H = 330;
 let sims, hwSlider, speedSlider;
