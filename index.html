@@ -15,7 +15,7 @@
     h1 { font-size: 2.2em; font-weight: 700; margin: 0 0 6px; color: #fff; text-align: center; }
     .author { color: #bbb; font-size: 1.15em; margin: 0 0 24px; text-align: center; }
     #sim canvas { display: block; border-radius: 6px; max-width: 100%; height: auto !important; }
-    #controls { display: flex; align-items: center; gap: 12px; margin: 12px 0; }
+    #controls { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 12px 0 20px; }
     #controls span { margin-left: 12px; }
   </style>
 </head>
@@ -30,9 +30,9 @@
     the white curve is their sum $I$.
   </p>
 
-  <div id="sim"></div>
   <div id="controls"></div>
-
+  <div id="sim"></div>
+  
   <p>
     At $h\omega = 1.5$ the trigonometric method keeps $I$ nearly constant while Störmer-Verlet does not,
     but the energy still moves between the springs more slowly than in the exact solution.
