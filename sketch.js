@@ -116,26 +116,23 @@ class Sim {
   }
 }
 
-// p5
+// ---------------- p5 ----------------
 const COLORS = ["#ff6b6b", "#4dabf7", "#51cf66"];
 const PANEL_H = 330;
 let sims, hwSlider, speedSlider;
 
 function setup() {
-  createCanvas(900, 2 * PANEL_H + 10);
+  createCanvas(900, 2 * PANEL_H + 10).parent("sim");
   textFont("monospace");
-  const yc = 2 * PANEL_H + 25;
 
-  createSpan("h*omega ").position(20, yc);
-  hwSlider = createSlider(0.05, 3, 1.5, 0.05);
-  hwSlider.position(90, yc);
+  createSpan("h*omega").parent("controls");
+  hwSlider = createSlider(0.05, 3, 1.5, 0.05).parent("controls");
   hwSlider.input(reset);
 
-  createSpan("speed ").position(260, yc);
-  speedSlider = createSlider(0.05, 2, 0.4, 0.05);
-  speedSlider.position(315, yc);
+  createSpan("speed").parent("controls");
+  speedSlider = createSlider(0.05, 2, 0.4, 0.05).parent("controls");
 
-  createButton("restart").position(480, yc).mousePressed(reset);
+  createButton("restart").parent("controls").mousePressed(reset);
   reset();
 }
 
